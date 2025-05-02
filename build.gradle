@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id("io.micronaut.library") version "4.5.3"
+}
+
+version = "0.1"
+group = "net.skydiverlabs"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    annotationProcessor("org.projectlombok:lombok:1.18.34")
+    compileOnly("org.projectlombok:lombok:1.18.34")
+
+    annotationProcessor("io.micronaut.data:micronaut-data-processor")
+    annotationProcessor("io.micronaut:micronaut-http-validation")
+    annotationProcessor("io.micronaut.openapi:micronaut-openapi")
+    annotationProcessor("io.micronaut.security:micronaut-security-annotations")
+    annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
+    compileOnly("com.ongres.scram:client:2.1")
+    compileOnly("io.micrometer:context-propagation")
+    compileOnly("io.micronaut:micronaut-aop")
+    compileOnly("io.micronaut:micronaut-jackson-databind")
+    compileOnly("io.micronaut.cache:micronaut-cache-caffeine")
+    compileOnly("io.micronaut.reactor:micronaut-reactor")
+    compileOnly("io.micronaut.security:micronaut-security")
+    compileOnly("io.micronaut.security:micronaut-security-jwt")
+    compileOnly("org.springframework.security:spring-security-crypto:6.2.0")
+    compileOnly("org.slf4j:jcl-over-slf4j")
+    compileOnly("io.micronaut.serde:micronaut-serde-jackson")
+    compileOnly("io.micronaut.data:micronaut-data-hibernate-jpa")
+    compileOnly("io.micronaut.sql:micronaut-hibernate-jpa")
+    compileOnly("io.micronaut.sql:micronaut-jdbc-hikari")
+    compileOnly("org.postgresql:postgresql")
+    compileOnly("io.vertx:vertx-pg-client")
+    compileOnly("jakarta.annotation:jakarta.annotation-api")
+    compileOnly("org.apache.logging.log4j:log4j-api")
+    compileOnly("com.google.guava:guava:31.1-jre")
+    compileOnly platform("org.apache.logging.log4j:log4j-bom:2.24.2")
+    compileOnly("io.micronaut:micronaut-http-client")
+    compileOnly("io.micronaut.openapi:micronaut-openapi-annotations")
+    compileOnly("org.jetbrains:annotations:24.0.1")
+    runtimeOnly("org.apache.logging.log4j:log4j-core")
+    runtimeOnly("org.apache.logging.log4j:log4j-slf4j2-impl")
+    runtimeOnly("org.yaml:snakeyaml")
+    testImplementation("io.micronaut:micronaut-http-client")
+    //testResourcesService("org.postgresql:postgresql")
+
+    testRuntimeOnly("com.h2database:h2")
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion("21")
+    targetCompatibility = JavaVersion.toVersion("21")
+}
+
