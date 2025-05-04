@@ -8,11 +8,9 @@ import java.util.Collection;
 public interface Item extends Identifiable {
     @NotNull String getUnityName();
 
+    @NotNull String getName();
+
     @NotNull String getDescription();
-
-    int getPrice();
-
-    int getWeight();
 
     @NotNull Collection<ItemStat> getStats();
 }

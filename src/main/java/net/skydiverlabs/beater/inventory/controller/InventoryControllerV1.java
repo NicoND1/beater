@@ -13,10 +13,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import net.skydiverlabs.beater.inventory.domain.InventoryDto;
 import net.skydiverlabs.beater.inventory.domain.InventoryItemDto;
 import net.skydiverlabs.beater.inventory.domain.InventorySlotDto;
-import net.skydiverlabs.beater.inventory.domain.ItemDto;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -36,9 +34,6 @@ public interface InventoryControllerV1 {
     HttpResponse<InventoryDto> findByPlayer(
         @NotNull @PathVariable UUID playerId
     );
-
-    @Get("/items")
-    HttpResponse<List<ItemDto>> getAllItems();
 
     @Post("/{id}/items/{name}")
     @Transactional

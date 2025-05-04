@@ -16,9 +16,8 @@ import java.util.UUID;
 public class ItemDto implements Item {
     private UUID id;
     private String unityName;
+    private String name;
     private String description;
-    private int price;
-    private int weight;
     private List<ItemStatDto> stats;
 
     public static @Nullable ItemDto ofNullable(@Nullable Item item) {
@@ -29,9 +28,8 @@ public class ItemDto implements Item {
         return new ItemDto(
             item.getId(),
             item.getUnityName(),
+            item.getName(),
             item.getDescription(),
-            item.getPrice(),
-            item.getWeight(),
             item.getStats().stream().map(ItemStatDto::of).toList()
         );
     }
@@ -51,19 +49,15 @@ public class ItemDto implements Item {
     }
 
     @Override
+    public @NotNull String getName() {
+        return this.name;
+    }
+
+    @Override
     public @NotNull String getDescription() {
         return this.description;
     }
 
-    @Override
-    public int getPrice() {
-        return this.price;
-    }
-
-    @Override
-    public int getWeight() {
-        return this.weight;
-    }
 
     @Override
     public @NotNull Collection<ItemStat> getStats() {
