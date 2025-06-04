@@ -162,4 +162,7 @@
     </annotationProcessing>
     <bytecodeTargetLevel target="21" />
   </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_STRING" value="-parameters -Amicronaut.processing.incremental=true -Amicronaut.processing.annotations=net.skydiverlabs.beater.** -Amicronaut.processing.group=net.skydiverlabs -Amicronaut.processing.module=beater" />
+  </component>
 </project>

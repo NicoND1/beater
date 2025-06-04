@@ -2,7 +2,6 @@ package net.skydiverlabs.beater.inventory.domain;
 
 import io.micronaut.serde.annotation.Serdeable;
 import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -10,8 +9,11 @@ import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Data Transfer Object for item information
+ * Handles serialization and transfer of item data between system components
+ */
 @AllArgsConstructor
-@NoArgsConstructor
 @Serdeable
 public class ItemDto implements Item {
     private UUID id;
@@ -20,6 +22,17 @@ public class ItemDto implements Item {
     private String description;
     private List<ItemStatDto> stats;
 
+    /**
+     * Default constructor for subclassing and injection.
+     */
+    @SuppressWarnings("unused")
+    public ItemDto() {}
+
+    /**
+     * Creates an ItemDto from an Item, allowing null input
+     * @param item The source item can be null
+     * @return New ItemDto or null if input was null
+     */
     public static @Nullable ItemDto ofNullable(@Nullable Item item) {
         if (item == null) {
             return null;
@@ -34,6 +47,11 @@ public class ItemDto implements Item {
         );
     }
 
+    /**
+     * Creates an ItemDto from a non-null Item
+     * @param item The source item must not be null
+     * @return New ItemDto instance
+     */
     public static @NotNull ItemDto of(@NotNull Item item) {
         return ofNullable(item);
     }

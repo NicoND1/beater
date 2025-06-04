@@ -18,9 +18,17 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 /**
- * @author Nico_ND1
+ * REST controller interface for inventory management operations
+ * Provides endpoints for managing items and equipment in player inventories
  */
+@SuppressWarnings("unused")
 public interface InventoryControllerV1 {
+
+    /**
+     * Retrieves an inventory by its unique identifier
+     * @param id The UUID of the inventory to find
+     * @return HTTP response containing the inventory data
+     */
     @Get("/{id}")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
@@ -28,6 +36,11 @@ public interface InventoryControllerV1 {
         @NotNull @PathVariable UUID id
     );
 
+    /**
+     * Retrieves an inventory associated with a specific player
+     * @param playerId The UUID of the player whose inventory to find
+     * @return HTTP response containing the inventory data
+     */
     @Get("/player/{playerId}")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
@@ -35,6 +48,13 @@ public interface InventoryControllerV1 {
         @NotNull @PathVariable UUID playerId
     );
 
+    /**
+     * Adds a specified amount of an item to an inventory
+     * @param id The inventory UUID
+     * @param name The item name to add
+     * @param amount The quantity to add
+     * @return HTTP response containing the updated item data
+     */
     @Post("/{id}/items/{name}")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryItemDto.class)))
@@ -44,6 +64,12 @@ public interface InventoryControllerV1 {
         @NotNull @Body Integer amount
     );
 
+    /**
+     * Removes an item from an inventory
+     * @param id The inventory UUID
+     * @param name The item name to remove
+     * @return HTTP response containing the removed item data
+     */
     @Delete("/{id}/items/{name}")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryItemDto.class)))
@@ -52,6 +78,13 @@ public interface InventoryControllerV1 {
         @NotNull @PathVariable String name
     );
 
+    /**
+     * Sets the amount of a specific item in an inventory
+     * @param id The inventory UUID
+     * @param name The item name
+     * @param amount The new amount to set
+     * @return HTTP response containing the updated item data
+     */
     @Post("/{id}/items/{name}/amount")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
@@ -61,6 +94,13 @@ public interface InventoryControllerV1 {
         @NotNull @Body Integer amount
     );
 
+    /**
+     * Equips an item to a specific slot in the inventory
+     * @param id The inventory UUID
+     * @param name The item name to equip
+     * @param slotIndex The equipment slot index
+     * @return HTTP response containing the updated slot data
+     */
     @Post("/{id}/items/{name}/equip")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventorySlotDto.class)))
@@ -70,6 +110,12 @@ public interface InventoryControllerV1 {
         @NotNull @Body Integer slotIndex
     );
 
+    /**
+     * Unequips an item from the inventory
+     * @param id The inventory UUID
+     * @param name The item name to unequip
+     * @return HTTP response containing the updated slot data
+     */
     @Post("/{id}/items/{name}/unequip")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventorySlotDto.class)))
