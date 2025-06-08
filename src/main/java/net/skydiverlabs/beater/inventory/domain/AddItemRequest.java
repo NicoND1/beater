@@ -49,4 +49,28 @@ public class AddItemRequest {
     public @NotNull List<ItemStatDto> getStats() {
         return this.stats;
     }
+
+    /**
+     * Sets the name of the item to be created
+     * @param name The item name
+     */
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    /**
+     * Sets the description of the item to be created
+     * @param description The item description
+     */
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    /**
+     * Sets the list of stats for the item to be created
+     * @param stats List of item statistics
+     */
+    public void setStats(List<ItemStatDto> stats) {
+        this.stats = stats;
+    }
 }
