@@ -13,11 +13,24 @@ import java.util.UUID;
  * Handles serialization and transfer of item stat information
  * Used for network communication and storage operations
  */
+@Setter
 @AllArgsConstructor
 @Serdeable
 public class ItemStatDto implements ItemStat {
+    /**
+     * -- SETTER --
+     *  Sets the name of this stat
+     */
     private UUID id;
+    /**
+     * -- SETTER --
+     *  Sets the name of this stat
+     */
     private String name;
+    /**
+     * -- SETTER --
+     *  Sets the value of this stat
+     */
     private String value;
 
     /**
@@ -80,27 +93,4 @@ public class ItemStatDto implements ItemStat {
     }
 
 
-    /**
-     * Sets the name of this stat
-     * @param id  The identifier name of the stat
-     */
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    /**
-     * Sets the name of this stat
-     * @param name  The identifier name of the stat
-     */
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /**
-     * Sets the value of this stat
-     * @param value  The current value of the stat
-     */
-    public void setValue(String value) {
-        this.value = value;
-    }
 }

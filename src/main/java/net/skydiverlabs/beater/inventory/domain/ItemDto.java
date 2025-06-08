@@ -2,6 +2,7 @@ package net.skydiverlabs.beater.inventory.domain;
 
 import io.micronaut.serde.annotation.Serdeable;
 import lombok.AllArgsConstructor;
+import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -13,13 +14,34 @@ import java.util.UUID;
  * Data Transfer Object for item information
  * Handles serialization and transfer of item data between system components
  */
+@Setter
 @AllArgsConstructor
 @Serdeable
 public class ItemDto implements Item {
+    /**
+     * -- SETTER --
+     *  Sets the id of this item
+     */
     private UUID id;
+    /**
+     * -- SETTER --
+     *  Sets the name of this item
+     */
     private String unityName;
+    /**
+     * -- SETTER --
+     *  Sets the name of this stat
+     */
     private String name;
+    /**
+     * -- SETTER --
+     *  Sets the description of this stat
+     */
     private String description;
+    /**
+     * -- SETTER --
+     *  Sets the stats of this item
+     */
     private List<ItemStatDto> stats;
 
     /**
@@ -83,43 +105,5 @@ public class ItemDto implements Item {
             .map(ItemStat.class::cast)
             .toList();
     }
-    /**
-     * Sets the id of this item
-     * @param id The identifier of the stat
-     */
-    public void setId(UUID id) {
-        this.id = id;
-    }
 
-    /**
-     * Sets the name of this item
-     * @param unityName  The name of the item
-     */
-    public void setUnityName(String unityName) {
-        this.unityName = unityName;
-    }
-
-    /**
-     * Sets the name of this stat
-     * @param name  The name of the item
-     */
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /**
-     * Sets the description of this stat
-     * @param description  The description of the item
-     */
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    /**
-     * Sets the stats of this item
-     * @param stats  The stats of the item
-     */
-    public void setStats(List<ItemStatDto> stats) {
-        this.stats = stats;
-    }
 }
