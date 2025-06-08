@@ -83,23 +83,42 @@ public class ItemDto implements Item {
             .map(ItemStat.class::cast)
             .toList();
     }
-
+    /**
+     * Sets the id of this item
+     * @param id The identifier of the stat
+     */
     public void setId(UUID id) {
         this.id = id;
     }
 
+    /**
+     * Sets the name of this item
+     * @param unityName  The name of the item
+     */
     public void setUnityName(String unityName) {
         this.unityName = unityName;
     }
 
+    /**
+     * Sets the name of this stat
+     * @param name  The name of the item
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     * Sets the description of this stat
+     * @param description  The description of the item
+     */
     public void setDescription(String description) {
         this.description = description;
     }
 
+    /**
+     * Sets the stats of this item
+     * @param stats  The stats of the item
+     */
     public void setStats(List<ItemStatDto> stats) {
         this.stats = stats;
     }

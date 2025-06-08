@@ -2,6 +2,7 @@ package net.skydiverlabs.beater.inventory.domain;
 
 import io.micronaut.serde.annotation.Serdeable;
 import lombok.AllArgsConstructor;
+import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -76,5 +77,30 @@ public class ItemStatDto implements ItemStat {
     @Override
     public @NotNull String getValue() {
         return this.value;
+    }
+
+
+    /**
+     * Sets the name of this stat
+     * @param id  The identifier name of the stat
+     */
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    /**
+     * Sets the name of this stat
+     * @param name  The identifier name of the stat
+     */
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    /**
+     * Sets the value of this stat
+     * @param value  The current value of the stat
+     */
+    public void setValue(String value) {
+        this.value = value;
     }
 }
