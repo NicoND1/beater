@@ -16,9 +16,16 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 /**
- * @author Nico_ND1
+ * REST controller interface for player management operations
+ * Provides endpoints for creating and retrieving player information
  */
+@SuppressWarnings("unused")
 public interface PlayerControllerV1 {
+    /**
+     * Retrieves a player by their unique identifier
+     * @param id The UUID of the player to find
+     * @return HTTP response containing the player data or 404 if not found
+     */
     @Get("/{id}")
     @Operation(summary = "Finds a player by ID")
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class)))
@@ -30,6 +37,11 @@ public interface PlayerControllerV1 {
         @NotNull @PathVariable UUID id
     );
 
+    /**
+     * Retrieves a player by their display name
+     * @param name The name of the player to find
+     * @return HTTP response containing the player data or 404 if not found
+     */
     @Get("/name/{name}")
     @Operation(summary = "Finds a player by name")
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class)))
@@ -41,6 +53,11 @@ public interface PlayerControllerV1 {
         @NotNull @PathVariable String name
     );
 
+    /**
+     * Creates a new player with the given name
+     * @param name The name for the new player
+     * @return HTTP response containing the created player data or 409 if name exists
+     */
     @Post
     @Operation(summary = "Creates a new player")
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class)))

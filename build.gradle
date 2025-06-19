@@ -1,11 +1,11 @@
 plugins {
-    id 'java'
+    id 'java-library'
     id 'maven-publish'
     id("io.micronaut.library") version "4.5.3"
 }
 
-version = "0.1"
-group = "net.skydiverlabs"
+group = 'net.skydiverlabs'
+version = '0.1.6'
 
 repositories {
     mavenCentral()
@@ -20,7 +20,8 @@ dependencies {
     annotationProcessor("io.micronaut.openapi:micronaut-openapi")
     annotationProcessor("io.micronaut.security:micronaut-security-annotations")
     annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
-    annotationProcessor "io.micronaut:micronaut-inject-java"
+    annotationProcessor("io.micronaut:micronaut-inject-java")
+
     compileOnly("com.ongres.scram:client:2.1")
     api("io.micrometer:context-propagation")
     api("io.micronaut:micronaut-aop")
@@ -30,7 +31,7 @@ dependencies {
     api("io.micronaut.security:micronaut-security")
     api("io.micronaut.security:micronaut-security-jwt")
     implementation("io.micronaut:micronaut-runtime")
-    compileOnly("org.springframework.security:spring-security-crypto:6.2.0")
+    compileOnly("org.springframework.security:spring-security-crypto:6.4.4")
     compileOnly("org.slf4j:jcl-over-slf4j")
     api("io.micronaut.serde:micronaut-serde-jackson")
     api("io.micronaut.data:micronaut-data-hibernate-jpa")
@@ -40,7 +41,7 @@ dependencies {
     compileOnly("io.vertx:vertx-pg-client")
     compileOnly("jakarta.annotation:jakarta.annotation-api")
     compileOnly("org.apache.logging.log4j:log4j-api")
-    compileOnly("com.google.guava:guava:31.1-jre")
+    compileOnly("com.google.guava:guava:32.0.1-android")
     compileOnly platform("org.apache.logging.log4j:log4j-bom:2.24.2")
     api("io.micronaut:micronaut-http-client")
     api("io.micronaut.openapi:micronaut-openapi-annotations")
@@ -49,29 +50,61 @@ dependencies {
     runtimeOnly("org.apache.logging.log4j:log4j-slf4j2-impl")
     runtimeOnly("org.yaml:snakeyaml")
     testImplementation("io.micronaut:micronaut-http-client")
-    //testResourcesService("org.postgresql:postgresql")
-
     testRuntimeOnly("com.h2database:h2")
 }
 
 java {
     sourceCompatibility = JavaVersion.toVersion("21")
     targetCompatibility = JavaVersion.toVersion("21")
+    withJavadocJar()
+    withSourcesJar()
 }
 
 micronaut {
     processing {
-        incremental(true)
-        annotations.add("net.skydiverlabs.beater.**") // Adjust as needed
+        incremental = true
+        annotations.add("net.skydiverlabs.beater.**")
     }
 }
 
 publishing {
     publications {
-        mavenJava(MavenPublication) {
+        create("mavenJava", MavenPublication) {
             from components.java
 
-            artifactId = 'beater'
+            groupId = project.group
+            artifactId = "beater"
+            version = project.version
+
+            pom {
+                name = "beater"
+                description = "Micronaut REST Helper Library"
+                url = "https://skydiverlabs.com/beater"
+                licenses {
+                    license {
+                        name = "The MIT License"
+                        url = "https://opensource.org/licenses/MIT"
+                    }
+                }
+                developers {
+                    developer {
+                        id = "lukas"
+                        name = "Lukas"
+                        email = "lukas@example.com"
+                    }
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = "nexus"
+            url = uri("https://nexus.skydiverlabs.com/repository/maven-releases/")
+            credentials {
+                username = findProperty("nexusUsername") ?: System.getenv("NEXUS_USERNAME")
+                password = findProperty("nexusPassword") ?: System.getenv("NEXUS_PASSWORD")
+            }
         }
     }
 }

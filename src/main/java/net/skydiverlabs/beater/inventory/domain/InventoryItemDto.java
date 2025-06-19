@@ -2,23 +2,34 @@ package net.skydiverlabs.beater.inventory.domain;
 
 import io.micronaut.serde.annotation.Serdeable;
 import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
 /**
- * @author Nico_ND1
+ * Data Transfer Object for inventory items
+ * Represents an item instance within an inventory with its quantity
+ * Used for serialization and network transfer of inventory item data
  */
 @AllArgsConstructor
-@NoArgsConstructor
 @Serdeable
 public class InventoryItemDto implements InventoryItem {
     private UUID id;
     private ItemDto item;
     private int amount;
 
+    /**
+     * Default constructor for subclassing and injection.
+     */
+    @SuppressWarnings("unused")
+    public InventoryItemDto() {}
+
+    /**
+     * Creates an InventoryItemDto from an InventoryItem, allowing null input
+     * @param item The source inventory item can be null
+     * @return New InventoryItemDto or null if input was null
+     */
     public static @Nullable InventoryItemDto ofNullable(@Nullable InventoryItem item) {
         if (item == null) {
             return null;
@@ -31,6 +42,11 @@ public class InventoryItemDto implements InventoryItem {
         );
     }
 
+    /**
+     * Creates an InventoryItemDto from a non-null InventoryItem
+     * @param item The source inventory item must not be null
+     * @return New InventoryItemDto instance
+     */
     public static @NotNull InventoryItemDto of(@NotNull InventoryItem item) {
         return ofNullable(item);
     }

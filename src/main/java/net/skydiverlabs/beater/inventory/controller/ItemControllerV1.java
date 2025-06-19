@@ -15,29 +15,57 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 /**
- * @author Nico_ND1
+ * REST controller interface for item management
+ * Provides endpoints for creating, retrieving, and managing game items
  */
+@SuppressWarnings("unused")
 public interface ItemControllerV1 {
+    /**
+     * GET: Returns all Items
+     * @return HTTP response indicating success or failure
+     */
     @Get
     HttpResponse<List<ItemDto>> getAllItems();
 
+    /**
+     * POST: Upload an item image
+     * @param unityName: The name of the item in Unity
+     * @param imageUpload: The image as a file which shall be uploaded
+     * @return HTTP response indicating success or failure
+     */
     @Post(value = "/{unityName}/image", consumes = "multipart/form-data")
     HttpResponse<?> uploadItemImage(
         @NotNull @PathVariable String unityName,
         @Part("file") CompletedFileUpload imageUpload
     );
 
+    /**
+     * GET: Returns the image of an item
+     * @param unityName: The name of the item in Unity
+     * @return HTTP response indicating success or failure
+     */
     @Get("/{unityName}/image")
     HttpResponse<byte[]> getItemImage(
         @NotNull @PathVariable String unityName
     );
 
+    /**
+     * Creates a new item in the system
+     * @param unityName The Unity-specific name for the new item
+     * @param addRequest Request object containing item details (name, description, stats)
+     * @return HTTP response containing the created item data
+     */
     @Post("/{unityName}")
     HttpResponse<ItemDto> addItem(
         @NotNull @PathVariable String unityName,
         @NotNull @Body AddItemRequest addRequest
     );
 
+    /**
+     * Removes an item from the system
+     * @param unityName The Unity-specific name of the item to delete
+     * @return HTTP response indicating success or failure
+     */
     @Delete("/{unityName}")
     HttpResponse<ItemDto> deleteItem(@NotNull @PathVariable String unityName);
 }
