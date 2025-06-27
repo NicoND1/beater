@@ -5,8 +5,8 @@ import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
-import net.skydiverlabs.beater.player.domain.collection.Category;
-import net.skydiverlabs.beater.player.domain.collection.CategoryDto;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnection;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,6 +28,7 @@ public class MatchDto implements Match {
     private Date timeStarted;
     private Date timeUpdated;
     private MatchConclusionDto conclusion;
+    private MirrorConnectionDto mirrorConnection;
 
     public static @Nullable MatchDto ofNullable(@Nullable Match match) {
         if (match == null) {
@@ -40,7 +41,8 @@ public class MatchDto implements Match {
             match.getTimeCreated(),
             match.getTimeStarted(),
             match.getTimeUpdated(),
-            MatchConclusionDto.ofNullable(match.getConclusion())
+            MatchConclusionDto.ofNullable(match.getConclusion()),
+            MirrorConnectionDto.of(match.getMirrorConnection())
         );
     }
 
@@ -65,17 +67,22 @@ public class MatchDto implements Match {
     }
 
     @Override
-    public @NotNull Date getTimeStarted() {
+    public @Nullable Date getTimeStarted() {
         return this.timeStarted;
     }
 
     @Override
-    public @NotNull Date getTimeUpdated() {
+    public @Nullable Date getTimeUpdated() {
         return this.timeUpdated;
     }
 
     @Override
     public @Nullable MatchConclusion getConclusion() {
         return this.conclusion;
+    }
+
+    @Override
+    public @NotNull MirrorConnection getMirrorConnection() {
+        return this.mirrorConnection;
     }
 }

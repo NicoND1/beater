@@ -1,6 +1,7 @@
 package net.skydiverlabs.beater.match.domain;
 
 import net.skydiverlabs.beater.domain.Identifiable;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnection;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -15,9 +16,11 @@ public interface Match extends Identifiable {
 
     @NotNull Date getTimeCreated();
 
-    @NotNull Date getTimeStarted();
+    @Nullable Date getTimeStarted();
 
-    @NotNull Date getTimeUpdated();
+    @Nullable Date getTimeUpdated();
 
     @Nullable MatchConclusion getConclusion();
+
+    @NotNull MirrorConnection getMirrorConnection();
 }
