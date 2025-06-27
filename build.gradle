@@ -101,8 +101,8 @@ publishing {
             name = "nexus"
             url = uri("https://nexus.skydiverlabs.com/repository/maven-releases/")
             credentials {
-                username = findProperty("nexusUsername") ?: System.getenv("NEXUS_USERNAME")
-                password = findProperty("nexusPassword") ?: System.getenv("NEXUS_PASSWORD")
+                username = System.getenv("NEXUS_USERNAME")
+                password = System.getenv("NEXUS_PASSWORD")
             }
         }
     }
