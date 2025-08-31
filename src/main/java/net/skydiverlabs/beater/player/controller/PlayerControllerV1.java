@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.beater.player.domain.PlayerDto;
 import org.jetbrains.annotations.NotNull;
 
@@ -33,7 +34,7 @@ public interface PlayerControllerV1 {
         responseCode = "404",
         description = "Player not found"
     )
-    HttpResponse<PlayerDto> find(
+    RequestResult<PlayerDto> find(
         @NotNull @PathVariable UUID id
     );
 
@@ -49,7 +50,7 @@ public interface PlayerControllerV1 {
         responseCode = "404",
         description = "Player not found"
     )
-    HttpResponse<PlayerDto> find(
+    RequestResult<PlayerDto> find(
         @NotNull @PathVariable String name
     );
 
@@ -65,7 +66,7 @@ public interface PlayerControllerV1 {
         responseCode = "409",
         description = "Player name already exists"
     )
-    HttpResponse<PlayerDto> create(
+    RequestResult<PlayerDto> create(
         @NotNull @Body @Parameter(description = "Name of the player") String name
     );
 }

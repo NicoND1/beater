@@ -1,6 +1,5 @@
 package net.skydiverlabs.beater.inventory.controller;
 
-import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Body;
 import io.micronaut.http.annotation.Delete;
 import io.micronaut.http.annotation.Get;
@@ -10,6 +9,7 @@ import io.micronaut.transaction.annotation.Transactional;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.beater.inventory.domain.InventoryDto;
 import net.skydiverlabs.beater.inventory.domain.InventoryItemDto;
 import net.skydiverlabs.beater.inventory.domain.InventorySlotDto;
@@ -32,7 +32,7 @@ public interface InventoryControllerV1 {
     @Get("/{id}")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
-    HttpResponse<InventoryDto> find(
+    RequestResult<InventoryDto> find(
         @NotNull @PathVariable UUID id
     );
 
@@ -44,7 +44,7 @@ public interface InventoryControllerV1 {
     @Get("/player/{playerId}")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
-    HttpResponse<InventoryDto> findByPlayer(
+    RequestResult<InventoryDto> findByPlayer(
         @NotNull @PathVariable UUID playerId
     );
 
@@ -58,7 +58,7 @@ public interface InventoryControllerV1 {
     @Post("/{id}/items/{name}")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryItemDto.class)))
-    HttpResponse<InventoryItemDto> addItem(
+    RequestResult<InventoryItemDto> addItem(
         @NotNull @PathVariable UUID id,
         @NotNull @PathVariable String name,
         @NotNull @Body Integer amount
@@ -73,7 +73,7 @@ public interface InventoryControllerV1 {
     @Delete("/{id}/items/{name}")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryItemDto.class)))
-    HttpResponse<InventoryItemDto> removeItem(
+    RequestResult<InventoryItemDto> removeItem(
         @NotNull @PathVariable UUID id,
         @NotNull @PathVariable String name
     );
@@ -88,7 +88,7 @@ public interface InventoryControllerV1 {
     @Post("/{id}/items/{name}/amount")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
-    HttpResponse<InventoryItemDto> setItemAmount(
+    RequestResult<InventoryItemDto> setItemAmount(
         @NotNull @PathVariable UUID id,
         @NotNull @PathVariable String name,
         @NotNull @Body Integer amount
@@ -104,7 +104,7 @@ public interface InventoryControllerV1 {
     @Post("/{id}/items/{name}/equip")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventorySlotDto.class)))
-    HttpResponse<InventorySlotDto> equip(
+    RequestResult<InventorySlotDto> equip(
         @NotNull @PathVariable UUID id,
         @NotNull @PathVariable String name,
         @NotNull @Body Integer slotIndex
@@ -119,7 +119,7 @@ public interface InventoryControllerV1 {
     @Post("/{id}/items/{name}/unequip")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventorySlotDto.class)))
-    HttpResponse<InventorySlotDto> unequipItem(
+    RequestResult<InventorySlotDto> unequipItem(
         @NotNull @PathVariable UUID id,
         @NotNull @PathVariable String name
     );

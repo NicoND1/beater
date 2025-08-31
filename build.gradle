@@ -5,7 +5,7 @@ plugins {
 }
 
 group = 'net.skydiverlabs'
-version = '0.1.7'
+version = '0.2.0'
 
 repositories {
     mavenCentral()
@@ -30,6 +30,7 @@ dependencies {
     api("io.micronaut.reactor:micronaut-reactor")
     api("io.micronaut.security:micronaut-security")
     api("io.micronaut.security:micronaut-security-jwt")
+    api("io.micronaut:micronaut-http-client")
     implementation("io.micronaut:micronaut-runtime")
     compileOnly("org.springframework.security:spring-security-crypto:6.4.4")
     compileOnly("org.slf4j:jcl-over-slf4j")
