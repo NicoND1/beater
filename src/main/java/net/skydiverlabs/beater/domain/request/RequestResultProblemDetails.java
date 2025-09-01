@@ -22,6 +22,20 @@ public record RequestResultProblemDetails(
     @Nullable String instance,
     @Nullable Map<String, String> extensions
 ) {
+    public @NotNull String logString() {
+        if (this.detail != null) {
+            return String.format(
+                "(Status: %s, Type: %s, Detail: %s)",
+                this.status.getReason(), this.type, this.detail
+            );
+        }
+
+        return String.format(
+            "(Status: %s, Type: %s)",
+            this.status.getReason(), this.type
+        );
+    }
+
     public static @NotNull Builder builder(@NotNull String type, @NotNull HttpStatus status) {
         return new Builder(type, status);
     }
