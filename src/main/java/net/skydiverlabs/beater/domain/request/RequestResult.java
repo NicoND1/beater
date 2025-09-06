@@ -11,14 +11,25 @@ import java.util.Optional;
  * @author Nico_ND1
  */
 @Serdeable
-public record RequestResult<T>(
-    @Nullable T data,
-    @Nullable RequestResultProblemDetails problemDetails
-) {
-    public RequestResult {
+public class RequestResult<T> {
+    private T data;
+    private RequestResultProblemDetails problemDetails;
+
+    public RequestResult(@Nullable T data, @Nullable RequestResultProblemDetails problemDetails) {
         if (data != null && problemDetails != null) {
             throw new IllegalArgumentException("Both data and problemDetails cannot be non-null");
         }
+
+        this.data = data;
+        this.problemDetails = problemDetails;
+    }
+
+    public RequestResult(@Nullable T data) {
+        this(data, null);
+    }
+
+    public RequestResult(@NotNull RequestResultProblemDetails problemDetails) {
+        this(null, problemDetails);
     }
 
     public @Nullable T data() {
