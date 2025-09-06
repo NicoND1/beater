@@ -8,20 +8,37 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * @author Nico_ND1
  */
 @Introspected
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record RequestResultProblemDetails(
-    @NotNull String type,
-    @NotNull HttpStatus status,
-    @Nullable String title,
-    @Nullable String detail,
-    @Nullable String instance,
-    @Nullable Map<String, String> extensions
-) {
+public class RequestResultProblemDetails {
+    private @NotNull String type;
+    private @NotNull HttpStatus status;
+    private @Nullable String title;
+    private @Nullable String detail;
+    private @Nullable String instance;
+    private @Nullable Map<String, String> extensions;
+
+    public RequestResultProblemDetails(
+        @NotNull String type,
+        @NotNull HttpStatus status,
+        @Nullable String title,
+        @Nullable String detail,
+        @Nullable String instance,
+        @Nullable Map<String, String> extensions
+    ) {
+        this.type = type;
+        this.status = status;
+        this.title = title;
+        this.detail = detail;
+        this.instance = instance;
+        this.extensions = extensions;
+    }
+
     public @NotNull String logString() {
         if (this.detail != null) {
             return String.format(
@@ -38,6 +55,78 @@ public record RequestResultProblemDetails(
 
     public static @NotNull Builder builder(@NotNull String type, @NotNull HttpStatus status) {
         return new Builder(type, status);
+    }
+
+    public @NotNull String type() {
+        return type;
+    }
+
+    public @NotNull HttpStatus status() {
+        return status;
+    }
+
+    public @Nullable String title() {
+        return title;
+    }
+
+    public @Nullable String detail() {
+        return detail;
+    }
+
+    public @Nullable String instance() {
+        return instance;
+    }
+
+    public @Nullable Map<String, String> extensions() {
+        return extensions;
+    }
+
+    public @NotNull String getType() {
+        return type;
+    }
+
+    public void setType(@NotNull String type) {
+        this.type = type;
+    }
+
+    public @NotNull HttpStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(@NotNull HttpStatus status) {
+        this.status = status;
+    }
+
+    public @Nullable String getTitle() {
+        return title;
+    }
+
+    public void setTitle(@Nullable String title) {
+        this.title = title;
+    }
+
+    public @Nullable String getDetail() {
+        return detail;
+    }
+
+    public void setDetail(@Nullable String detail) {
+        this.detail = detail;
+    }
+
+    public @Nullable String getInstance() {
+        return instance;
+    }
+
+    public void setInstance(@Nullable String instance) {
+        this.instance = instance;
+    }
+
+    public @Nullable Map<String, String> getExtensions() {
+        return extensions;
+    }
+
+    public void setExtensions(@Nullable Map<String, String> extensions) {
+        this.extensions = extensions;
     }
 
     public static class Builder {
