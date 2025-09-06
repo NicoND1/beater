@@ -2,6 +2,7 @@ package net.skydiverlabs.beater.domain.request;
 
 import io.micronaut.http.HttpResponse;
 import io.micronaut.serde.annotation.Serdeable;
+import lombok.ToString;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -11,6 +12,7 @@ import java.util.Optional;
  * @author Nico_ND1
  */
 @Serdeable
+@ToString
 public class RequestResult<T> {
     private T data;
     private RequestResultProblemDetails problemDetails;
@@ -37,6 +39,18 @@ public class RequestResult<T> {
             throw new IllegalStateException("No data present in error result");
         }
         return this.data;
+    }
+
+    public @Nullable T getData() {
+        return data();
+    }
+
+    public void setData(@Nullable T data) {
+        if (!isSuccess()) {
+            throw new IllegalStateException("Cannot set data on an error result");
+        }
+
+        this.data = data;
     }
 
     public @NotNull T requireData() {
@@ -66,6 +80,18 @@ public class RequestResult<T> {
             throw new IllegalStateException("No problemDetails present in successful result");
         }
         return this.problemDetails;
+    }
+
+    public @Nullable RequestResultProblemDetails getProblemDetails() {
+        return this.problemDetails;
+    }
+
+    public void setProblemDetails(@Nullable RequestResultProblemDetails problemDetails) {
+        if (this.data != null) {
+            throw new IllegalStateException("Cannot set problemDetails on a successful result");
+        }
+
+        this.problemDetails = problemDetails;
     }
 
     /**
