@@ -1,19 +1,18 @@
 package net.skydiverlabs.beater.domain.request;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.micronaut.core.annotation.Introspected;
 import io.micronaut.http.HttpStatus;
+import io.micronaut.serde.annotation.Serdeable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * @author Nico_ND1
  */
-@Introspected
+@Serdeable
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class RequestResultProblemDetails {
     private @NotNull String type;
