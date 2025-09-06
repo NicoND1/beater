@@ -38,6 +38,9 @@ public class RequestResultProblemDetails {
         this.extensions = extensions;
     }
 
+    public RequestResultProblemDetails() {
+    }
+
     public @NotNull String logString() {
         if (this.detail != null) {
             return String.format(
