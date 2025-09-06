@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -23,9 +24,13 @@ import java.util.UUID;
 public class MirrorDto implements Mirror {
     private UUID id;
     private Date lastUpdate;
-    private Collection<Player> players;
     private String host;
     private int port;
+
+    @Override
+    public @NotNull Collection<Player> getPlayers() {
+        return List.of();
+    }
 
     public static @Nullable MirrorDto ofNullable(@Nullable Mirror mirror) {
         if (mirror == null) {
@@ -35,7 +40,6 @@ public class MirrorDto implements Mirror {
         return new MirrorDto(
             mirror.getId(),
             mirror.getLastUpdate(),
-            mirror.getPlayers(),
             mirror.getHost(),
             mirror.getPort()
         );
