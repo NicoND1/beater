@@ -36,7 +36,7 @@ public class ItemStatDto implements ItemStat {
     /**
      * Default constructor for subclassing and injection.
      */
-    @SuppressWarnings("unused")
+    
     public ItemStatDto() {}
 
     /**

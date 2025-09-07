@@ -22,7 +22,7 @@ public class InventorySlotDto implements InventorySlot {
     /**
      * Default constructor for subclassing and injection.
      */
-    @SuppressWarnings("unused")
+    
     public InventorySlotDto() {}
 
     /**

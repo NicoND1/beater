@@ -2,6 +2,7 @@ package net.skydiverlabs.beater.inventory.domain;
 
 import io.micronaut.serde.annotation.Serdeable;
 import lombok.AllArgsConstructor;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -9,10 +10,8 @@ import java.util.Collection;
 import java.util.UUID;
 
 /**
- * Data Transfer Object for inventory management
- * Handles serialization and deserialization of inventory data
- * Contains collections of items and equipment slots
- * Used for network transmission and storage operations
+ * Data Transfer Object for inventory management. Contains collections of items and equipment slots. Used for network
+ * transmission and storage operations.
  */
 @AllArgsConstructor
 @Serdeable
@@ -22,13 +21,15 @@ public class InventoryDto implements Inventory {
     private Collection<InventorySlotDto> slots;
 
     /**
-     * Default constructor for subclassing and injection.
+     * No-argument constructor for serialization frameworks
      */
-    @SuppressWarnings("unused")
-    public InventoryDto() {}
+    @ApiStatus.Internal
+    public InventoryDto() {
+    }
 
     /**
      * Gets the unique identifier of this inventory
+     *
      * @return The UUID of the inventory
      */
     @Override
@@ -38,6 +39,7 @@ public class InventoryDto implements Inventory {
 
     /**
      * Gets all items in this inventory
+     *
      * @return Collection of inventory items
      */
     @Override
@@ -49,6 +51,7 @@ public class InventoryDto implements Inventory {
 
     /**
      * Gets all equipment slots in this inventory
+     *
      * @return Collection of inventory slots
      */
     @Override
@@ -60,6 +63,7 @@ public class InventoryDto implements Inventory {
 
     /**
      * Creates an InventoryDto from an Inventory, allowing null input
+     *
      * @param inventory The source inventory can be null
      * @return New InventoryDto or null if input was null
      */
@@ -81,6 +85,7 @@ public class InventoryDto implements Inventory {
 
     /**
      * Creates an InventoryDto from a non-null Inventory
+     *
      * @param inventory The source inventory must not be null
      * @return New InventoryDto instance
      * @throws NullPointerException if inventory is null

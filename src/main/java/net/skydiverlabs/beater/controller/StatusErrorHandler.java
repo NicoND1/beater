@@ -11,21 +11,14 @@ import net.skydiverlabs.beater.domain.request.RequestResultProblemDetails;
 import net.skydiverlabs.beater.domain.request.exception.RequestException;
 
 /**
- * Global error handler for HTTP status errors Provides centralized error handling for the application Converts
- * exceptions into appropriate HTTP responses
+ * Global error handler for converting exceptions into appropriate HTTP responses.
+ *
+ * @author Nico_ND1
  */
 @Controller
 public class StatusErrorHandler {
-
     /**
-     * Default constructor for dependency injection Required for framework initialization
-     */
-    @SuppressWarnings("unused")
-    public StatusErrorHandler() {
-    }
-
-    /**
-     * Handles EntityNotFoundException globally across the application Converts the exception into a 404 Not Found HTTP
+     * Handles EntityNotFoundException globally across the application. Converts the exception into a 404 Not Found HTTP
      * response
      *
      * @param request           The HTTP request that triggered the exception
@@ -33,11 +26,18 @@ public class StatusErrorHandler {
      * @return HTTP 404 response with an error message
      */
     @Error(global = true)
-    @SuppressWarnings("unused")
     public HttpResponse<Object> handleNotFoundException(HttpRequest<?> request, EntityNotFoundException notFoundException) {
         return HttpResponse.status(HttpStatus.NOT_FOUND).body("Entity not found");
     }
 
+    /**
+     * Handles RequestException globally across the application. Converts the exception into a {@link RequestResult}
+     * with {@link RequestResultProblemDetails} from {@link RequestException#buildProblemDetails()}.
+     *
+     * @param request          The HTTP request that triggered the exception
+     * @param requestException The exception that was thrown
+     * @return HTTP response with a RequestResult containing the problem
+     */
     @Error(global = true, value = RequestException.class)
     public HttpResponse<RequestResult<Object>> handleRequestException(HttpRequest<?> request, RequestException requestException) {
         RequestResultProblemDetails problemDetails = requestException.buildProblemDetails()

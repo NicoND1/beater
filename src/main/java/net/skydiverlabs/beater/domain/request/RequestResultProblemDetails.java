@@ -3,6 +3,7 @@ package net.skydiverlabs.beater.domain.request;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.micronaut.http.HttpStatus;
 import io.micronaut.serde.annotation.Serdeable;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -10,6 +11,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
+ * Standardized format for returning error details in HTTP responses, following RFC 7807.
+ * <p>
+ * Extensions can be added to provide additional context-specific information.
+ *
  * @author Nico_ND1
  */
 @Serdeable
@@ -38,9 +43,20 @@ public class RequestResultProblemDetails {
         this.extensions = extensions;
     }
 
+    /**
+     * For serialization only
+     */
+    @ApiStatus.Internal
     public RequestResultProblemDetails() {
+        this.type = "initializing";
+        this.status = HttpStatus.I_AM_A_TEAPOT;
     }
 
+    /**
+     * Generates a concise string representation of the problem details for logging purposes.
+     *
+     * @return A string summarizing the status, type, and detail of the problem.
+     */
     public @NotNull String logString() {
         if (this.detail != null) {
             return String.format(
@@ -55,6 +71,13 @@ public class RequestResultProblemDetails {
         );
     }
 
+    /**
+     * Creates a new builder for constructing a RequestResultProblemDetails instance.
+     *
+     * @param type   A (URI) reference that identifies the problem type.
+     * @param status The HTTP status code associated with the problem.
+     * @return A builder instance for fluent construction of RequestResultProblemDetails.
+     */
     public static @NotNull Builder builder(@NotNull String type, @NotNull HttpStatus status) {
         return new Builder(type, status);
     }
@@ -83,54 +106,67 @@ public class RequestResultProblemDetails {
         return extensions;
     }
 
+    @ApiStatus.Internal
     public @NotNull String getType() {
         return type;
     }
 
+    @ApiStatus.Internal
     public void setType(@NotNull String type) {
         this.type = type;
     }
 
+    @ApiStatus.Internal
     public @NotNull HttpStatus getStatus() {
         return status;
     }
 
+    @ApiStatus.Internal
     public void setStatus(@NotNull HttpStatus status) {
         this.status = status;
     }
 
+    @ApiStatus.Internal
     public @Nullable String getTitle() {
         return title;
     }
 
+    @ApiStatus.Internal
     public void setTitle(@Nullable String title) {
         this.title = title;
     }
 
+    @ApiStatus.Internal
     public @Nullable String getDetail() {
         return detail;
     }
 
+    @ApiStatus.Internal
     public void setDetail(@Nullable String detail) {
         this.detail = detail;
     }
 
+    @ApiStatus.Internal
     public @Nullable String getInstance() {
         return instance;
     }
 
+    @ApiStatus.Internal
     public void setInstance(@Nullable String instance) {
         this.instance = instance;
     }
 
+    @ApiStatus.Internal
     public @Nullable Map<String, String> getExtensions() {
         return extensions;
     }
 
+    @ApiStatus.Internal
     public void setExtensions(@Nullable Map<String, String> extensions) {
         this.extensions = extensions;
     }
 
+    @SuppressWarnings("UnusedReturnValue")
     public static class Builder {
         private String type;
         private HttpStatus status;

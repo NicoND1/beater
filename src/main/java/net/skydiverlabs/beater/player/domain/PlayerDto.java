@@ -24,7 +24,7 @@ public class PlayerDto implements Player {
     /**
      * Default constructor for subclassing and injection.
      */
-    @SuppressWarnings("unused")
+    
     public PlayerDto() {}
 
     /**

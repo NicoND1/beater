@@ -10,7 +10,6 @@ public class Beater {
     /**
      * Default constructor for subclassing and injection.
      */
-    @SuppressWarnings("unused")
     public Beater() {}
 
     /**

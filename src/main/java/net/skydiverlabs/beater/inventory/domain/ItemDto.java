@@ -47,7 +47,7 @@ public class ItemDto implements Item {
     /**
      * Default constructor for subclassing and injection.
      */
-    @SuppressWarnings("unused")
+    
     public ItemDto() {}
 
     /**

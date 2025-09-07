@@ -17,24 +17,23 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 /**
- * REST controller interface for item management Provides endpoints for creating, retrieving, and managing game items
+ * REST controller interface for item management. Provides endpoints for creating, retrieving, and managing game items.
  */
-@SuppressWarnings("unused")
 public interface ItemControllerV1 {
     /**
-     * GET: Returns all Items
+     * Returns a list of all items in the system.
      *
-     * @return HTTP response indicating success or failure
+     * @return {@link RequestResult} containing a list of {@link ItemDto} objects
      */
     @Get
     RequestResult<List<ItemDto>> getAllItems();
 
     /**
-     * POST: Upload an item image
+     * Uploads an image for a specific item.
      *
      * @param unityName:   The name of the item in Unity
      * @param imageUpload: The image as a file which shall be uploaded
-     * @return HTTP response indicating success or failure
+     * @return {@link RequestResult} containing success or failure information
      */
     @Post(value = "/{unityName}/image", consumes = "multipart/form-data")
     RequestResult<?> uploadItemImage(
@@ -43,10 +42,10 @@ public interface ItemControllerV1 {
     );
 
     /**
-     * GET: Returns the image of an item
+     * Retrieves the image for a specific item.
      *
      * @param unityName: The name of the item in Unity
-     * @return HTTP response indicating success or failure
+     * @return Byte array representing the item's image in PNG format
      */
     @Get("/{unityName}/image")
     @Produces(MediaType.IMAGE_PNG)
@@ -59,7 +58,7 @@ public interface ItemControllerV1 {
      *
      * @param unityName  The Unity-specific name for the new item
      * @param addRequest Request object containing item details (name, description, stats)
-     * @return HTTP response containing the created item data
+     * @return {@link RequestResult} containing the created {@link ItemDto}
      */
     @Post("/{unityName}")
     RequestResult<ItemDto> addItem(
@@ -71,7 +70,7 @@ public interface ItemControllerV1 {
      * Removes an item from the system
      *
      * @param unityName The Unity-specific name of the item to delete
-     * @return HTTP response indicating success or failure
+     * @return {@link RequestResult} containing the deleted {@link ItemDto}
      */
     @Delete("/{unityName}")
     RequestResult<ItemDto> deleteItem(@NotNull @PathVariable String unityName);

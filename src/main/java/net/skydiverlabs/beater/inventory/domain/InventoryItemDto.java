@@ -22,7 +22,6 @@ public class InventoryItemDto implements InventoryItem {
     /**
      * Default constructor for subclassing and injection.
      */
-    @SuppressWarnings("unused")
     public InventoryItemDto() {}
 
     /**

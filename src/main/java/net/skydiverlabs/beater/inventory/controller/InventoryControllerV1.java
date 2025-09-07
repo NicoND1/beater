@@ -18,16 +18,16 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 /**
- * REST controller interface for inventory management operations
- * Provides endpoints for managing items and equipment in player inventories
+ * REST controller interface for inventory management operations. Provides endpoints for managing items and equipment in
+ * player inventories
  */
-@SuppressWarnings("unused")
 public interface InventoryControllerV1 {
 
     /**
      * Retrieves an inventory by its unique identifier
+     *
      * @param id The UUID of the inventory to find
-     * @return HTTP response containing the inventory data
+     * @return {@link RequestResult} containing the inventory data
      */
     @Get("/{id}")
     @Transactional
@@ -38,8 +38,9 @@ public interface InventoryControllerV1 {
 
     /**
      * Retrieves an inventory associated with a specific player
+     *
      * @param playerId The UUID of the player whose inventory to find
-     * @return HTTP response containing the inventory data
+     * @return {@link RequestResult} containing the inventory data
      */
     @Get("/player/{playerId}")
     @Transactional
@@ -50,10 +51,11 @@ public interface InventoryControllerV1 {
 
     /**
      * Adds a specified amount of an item to an inventory
-     * @param id The inventory UUID
-     * @param name The item name to add
+     *
+     * @param id     The inventory UUID
+     * @param name   The item name to add
      * @param amount The quantity to add
-     * @return HTTP response containing the updated item data
+     * @return {@link RequestResult} containing the added item data
      */
     @Post("/{id}/items/{name}")
     @Transactional
@@ -66,9 +68,10 @@ public interface InventoryControllerV1 {
 
     /**
      * Removes an item from an inventory
-     * @param id The inventory UUID
+     *
+     * @param id   The inventory UUID
      * @param name The item name to remove
-     * @return HTTP response containing the removed item data
+     * @return {@link RequestResult} containing the removed item data
      */
     @Delete("/{id}/items/{name}")
     @Transactional
@@ -80,10 +83,11 @@ public interface InventoryControllerV1 {
 
     /**
      * Sets the amount of a specific item in an inventory
-     * @param id The inventory UUID
-     * @param name The item name
+     *
+     * @param id     The inventory UUID
+     * @param name   The item name
      * @param amount The new amount to set
-     * @return HTTP response containing the updated item data
+     * @return {@link RequestResult} containing the updated item data
      */
     @Post("/{id}/items/{name}/amount")
     @Transactional
@@ -96,10 +100,11 @@ public interface InventoryControllerV1 {
 
     /**
      * Equips an item to a specific slot in the inventory
-     * @param id The inventory UUID
-     * @param name The item name to equip
+     *
+     * @param id        The inventory UUID
+     * @param name      The item name to equip
      * @param slotIndex The equipment slot index
-     * @return HTTP response containing the updated slot data
+     * @return {@link RequestResult} containing the updated slot data
      */
     @Post("/{id}/items/{name}/equip")
     @Transactional
@@ -112,9 +117,10 @@ public interface InventoryControllerV1 {
 
     /**
      * Unequips an item from the inventory
-     * @param id The inventory UUID
+     *
+     * @param id   The inventory UUID
      * @param name The item name to unequip
-     * @return HTTP response containing the updated slot data
+     * @return {@link RequestResult} containing the updated slot data
      */
     @Post("/{id}/items/{name}/unequip")
     @Transactional

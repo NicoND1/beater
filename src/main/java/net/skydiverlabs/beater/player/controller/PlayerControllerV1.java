@@ -20,7 +20,7 @@ import java.util.UUID;
  * REST controller interface for player management operations
  * Provides endpoints for creating and retrieving player information
  */
-@SuppressWarnings("unused")
+
 public interface PlayerControllerV1 {
     /**
      * Retrieves a player by their unique identifier

@@ -13,15 +13,7 @@ import java.util.function.Function;
  * handling mechanisms Secured with API role requirement
  */
 @Secured("ROLE_API")
-@SuppressWarnings("unused")
 public abstract class AbstractController {
-
-    /**
-     * Default constructor for subclassing and injection.
-     */
-    public AbstractController() {
-    }
-
     /**
      * Converts and wraps a data entity object into an HTTP response
      *
@@ -31,7 +23,9 @@ public abstract class AbstractController {
      * @param <DEO>            Type of the data entity object
      * @param <DTO>            Type of the data transfer object
      * @return HTTP response containing the converted DTO
+     * @deprecated Use {@link #successResult(Object, Function)} instead
      */
+    @Deprecated
     protected <DEO, DTO extends DEO> @NotNull HttpResponse<DTO> response(
         @NotNull DEO dataEntityObject,
         @NotNull Function<DEO, DTO> dtoConverter,
@@ -41,6 +35,15 @@ public abstract class AbstractController {
         return responseFunction.apply(dto);
     }
 
+    /**
+     * Converts a data entity object into a successful {@link RequestResult} containing the corresponding DTO.
+     *
+     * @param dataEntityObject The source data entity to convert
+     * @param dtoConverter     Function to convert from entity to DTO
+     * @param <DEO>            Type of the data entity object
+     * @param <DTO>            Type of the data transfer object
+     * @return A successful RequestResult containing the converted DTO
+     */
     protected <DEO, DTO extends DEO> @NotNull RequestResult<DTO> successResult(
         @NotNull DEO dataEntityObject,
         @NotNull Function<DEO, DTO> dtoConverter
@@ -49,14 +52,34 @@ public abstract class AbstractController {
         return RequestResult.success(dto);
     }
 
+    /**
+     * Creates a successful {@link RequestResult} containing the provided data.
+     *
+     * @param data The data to include in the success result
+     * @param <T>  Type of the data
+     * @return A successful RequestResult containing the data
+     */
     protected <T> @NotNull RequestResult<T> successResult(@NotNull T data) {
         return RequestResult.success(data);
     }
 
+    /**
+     * Creates an empty successful {@link RequestResult} with no data.
+     *
+     * @param <T> Type of the data
+     * @return An empty successful RequestResult
+     */
     protected <T> @NotNull RequestResult<T> emptySuccessResult() {
         return RequestResult.emptySuccess();
     }
 
+    /**
+     * Creates a failure RequestResult with the provided {@link RequestResultProblemDetails problem details}.
+     *
+     * @param problemDetails Details of the problem causing the failure
+     * @param <T>            Type of the data
+     * @return A failure RequestResult containing the problem details
+     */
     protected <T> @NotNull RequestResult<T> failureResult(@NotNull RequestResultProblemDetails problemDetails) {
         return RequestResult.failure(problemDetails);
     }
